@@ -1,217 +1,934 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎵 Naadageethe Competition 2025 🎵</title>
-  <style>
-    :root {
-      --bg: #f7f9fc;
-      --accent: #007b83;
-      --soft-accent: #b2f7ef;
-      --text: #333;
-      --muted: #555;
-      --glow: #aaf1e3;
-    }
-    body {
-      margin: 0;
-      font-family: "Poppins", sans-serif;
-      background: radial-gradient(circle at top, var(--bg), #e0f7fa);
-      color: var(--text);
-      overflow-x: hidden;
-    }
-    header {
-      text-align: center;
-      padding: 60px 20px;
-      background: linear-gradient(135deg, #e0f7fa, #fff);
-      border-bottom: 2px solid var(--accent);
-    }
-    .hero-title {
-      font-size: 2.8rem;
-      font-weight: 700;
-      background: linear-gradient(90deg, #007b83, #00c8a3, #007b83);
-      -webkit-background-clip: text;
-      color: transparent;
-      text-shadow: 0 0 8px var(--glow);
-      animation: glowWave 5s ease-in-out infinite;
-    }
-    @keyframes glowWave {
-      0%, 100% { text-shadow: 0 0 8px var(--glow); transform: translateY(0); }
-      50% { text-shadow: 0 0 20px var(--soft-accent); transform: translateY(-5px); }
-    }
-    section {
-      padding: 40px 20px;
-      max-width: 900px;
-      margin: auto;
-    }
-    h2 {
-      text-align: center;
-      color: var(--accent);
-      margin-bottom: 20px;
-    }
-    form {
-      background: rgba(255, 255, 255, 0.8);
-      border-radius: 16px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-      padding: 30px;
-      backdrop-filter: blur(8px);
-    }
-    .form-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-bottom: 15px;
-    }
-    input, select {
-      flex: 1 1 280px;
-      padding: 12px 14px;
-      border: 1.5px solid var(--accent);
-      border-radius: 8px;
-      font-size: 15px;
-      outline: none;
-      background: #fff;
-      transition: 0.3s;
-    }
-    input:focus {
-      border-color: #00bfa5;
-      box-shadow: 0 0 8px var(--soft-accent);
-    }
-    button {
-      display: block;
-      margin: 25px auto 0;
-      padding: 14px 32px;
-      font-size: 16px;
-      background: linear-gradient(135deg, var(--accent), #00bfa5);
-      border: none;
-      border-radius: 12px;
-      color: #fff;
-      cursor: pointer;
-      transition: 0.3s;
-      box-shadow: 0 6px 16px rgba(0, 191, 165, 0.3);
-    }
-    button:hover {
-      transform: scale(1.03);
-      box-shadow: 0 8px 20px rgba(0, 191, 165, 0.4);
-    }
-    .highlight-box {
-      margin-top: 30px;
-      background: linear-gradient(135deg, #d4fff8, #ffffff);
-      padding: 16px;
-      border-radius: 12px;
-      border: 1.5px solid var(--accent);
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(0, 191, 165, 0.15);
-    }
-    .highlight-box strong {
-      color: var(--accent);
-    }
-    .rules {
-      background: rgba(255, 255, 255, 0.75);
-      padding: 24px;
-      border-radius: 12px;
-      margin-top: 30px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    .rules ul {
-      list-style: none;
-      padding: 0;
-    }
-    .rules li {
-      margin-bottom: 10px;
-      line-height: 1.6;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: var(--muted);
-      font-size: 14px;
-      border-top: 1px solid #ccc;
-      margin-top: 40px;
-    }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Digital Karnataka Rajyotsava Portal — Serenity Edition</title>
+<style>
+:root{
+  --bg:#f8f6f2;
+  --deep:#1a4a3a;
+  --gold:#c9a23b;
+  --text:#203228;
+  --soft:#ffffffb3;
+  --shadow:0 0 15px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* smooth transitions */
+section{padding:80px 10%;position:relative;}
+h2{color:var(--deep);font-size:2.2em;text-align:center;margin-bottom:25px;}
+p{line-height:1.6;font-size:1.05em;}
+
+header{
+  height:100vh;
+  background:linear-gradient(180deg,rgba(26,74,58,0.9),rgba(26,74,58,0.7)),url('https://upload.wikimedia.org/wikipedia/commons/4/44/Karnataka_map.svg') center/cover no-repeat;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  color:var(--bg);text-align:center;position:relative;
+}
+header::after{
+  content:"";position:absolute;bottom:0;left:0;width:100%;height:80px;
+  background:linear-gradient(to top,var(--bg),transparent);
+}
+header h1{
+  font-size:3.2em;
+  color:var(--gold);
+  text-shadow:0 0 20px rgba(201,162,59,0.6);
+  animation:glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px rgba(201,162,59,0.3);}
+  to{text-shadow:0 0 25px rgba(201,162,59,0.8);}
+}
+header h3{
+  margin-top:15px;
+  font-weight:400;
+  font-size:1.4em;
+  letter-spacing:0.5px;
+}
+
+/* Quote banner */
+.quote{
+  background:var(--deep);
+  color:var(--gold);
+  text-align:center;
+  padding:15px 5px;
+  font-style:italic;
+  letter-spacing:0.5px;
+  box-shadow:var(--shadow);
+}
+
+/* Flag + birds animation placeholder */
+.flag{
+  position:absolute;top:30px;right:30px;width:100px;height:70px;
+  background:linear-gradient(to bottom,#ffcc00,#ffffff,#ff3300);
+  border:2px solid #000;border-radius:5px;
+  animation:wave 2s ease-in-out infinite;
+}
+@keyframes wave{
+  0%{transform:skewY(0deg);}
+  50%{transform:skewY(4deg);}
+  100%{transform:skewY(0deg);}
+}
+.bird{
+  position:absolute;
+  background:url('https://upload.wikimedia.org/wikipedia/commons/3/32/Flying_bird_animation.gif') center/contain no-repeat;
+  width:60px;height:40px;opacity:0.8;
+  animation:fly 20s linear infinite;
+}
+.bird:nth-child(1){top:120px;left:-60px;animation-delay:0s;}
+.bird:nth-child(2){top:180px;left:-80px;animation-delay:5s;}
+@keyframes fly{
+  from{transform:translateX(0);}
+  to{transform:translateX(120vw);}
+}
+
+/* About section */
+.about{
+  background:var(--soft);
+  border-left:6px solid var(--gold);
+  box-shadow:var(--shadow);
+  border-radius:10px;
+  padding:40px;
+}
+.about h2 span{color:var(--gold);}
+.about p{margin-bottom:10px;}
+.about .kn{font-family:"Noto Sans Kannada",sans-serif;color:var(--deep);}
+
+/* subtle fade-in */
+.fade{opacity:0;transform:translateY(20px);transition:all 1s ease;}
+.fade.show{opacity:1;transform:translateY(0);}
+</style>
 </head>
 <body>
-  <header>
-    <h1 class="hero-title">🎵 Naadageethe Competition 2025 🎵</h1>
-    <p style="color:var(--muted);font-size:1.1rem;margin-top:8px;">Celebrating the spirit of Karnataka through melody & rhythm</p>
-  </header>
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/14/audio_2b94b01b59.mp3?filename=indian-classical-instrumental-111000.mp3" type="audio/mpeg">
+</audio>
 
-  <section>
-    <h2>Registration Form</h2>
-    <form id="regForm">
-      <div class="form-group">
-        <input type="text" placeholder="School Name" required />
-        <input type="text" placeholder="Registrant Name" required />
+<header>
+  <div class="flag"></div>
+  <div class="bird"></div>
+  <div class="bird"></div>
+  <h1>ಕರ್ನಾಟಕ ರಾಜ್ಯೋತ್ಸವ — Karnataka Rajyotsava</h1>
+  <h3>Section B • Little Scholars’ Academy</h3>
+</header>
+
+<div class="quote">
+  “Elladaru Iru Entaadaru Iru, Endendigu Nee Kannadavaagiru.”
+</div>
+
+<section class="about fade" id="about">
+  <h2>🌸 About Karnataka Rajyotsava / <span>ಕರ್ನಾಟಕ ರಾಜೋತ್ಸವ</span></h2>
+  <p>Every year on <b>November 1 st</b>, the people of Karnataka celebrate the birth of their state with devotion, unity and colour. This day commemorates the unification of all Kannada-speaking regions into one state in 1956.</p>
+  <p class="kn">ಪ್ರತಿ ವರ್ಷ ನವೆಂಬರ್ ೧ರಂದು ಕನ್ನಡನಾಡಿನ ಜನತೆ ತಮ್ಮ ಭಾಷಾ ಏಕೀಕರಣದ ಹಬ್ಬವನ್ನು ರಾಜೋತ್ಸವ ಎಂದು ಆಚರಿಸುತ್ತಾರೆ. ಈ ದಿನವು ಒಗ್ಗಟ್ಟಿನ ಮತ್ತು ಗೌರವದ ಪ್ರತೀಕವಾಗಿದೆ.</p>
+</section>
+
+<script>
+const fades=document.querySelectorAll('.fade');
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');});
+},{threshold:0.2});
+fades.forEach(f=>obs.observe(f));
+</script>
+  <!-- MONUMENT GALLERY -->
+  <section class="gallery fade" id="gallery">
+    <h2>🏰 Landmarks of Karnataka / ಕರ್ನಾಟಕದ ಐತಿಹಾಸಿಕ ಸ್ಮಾರಕಗಳು</h2>
+    <div class="gallery-grid">
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Mysore_Palace_Front_View.jpg" alt="Mysore Palace">
+        <div class="info">
+          <h3>Mysore Palace / ಮೈಸೂರು ಅರಮನೆ</h3>
+          <p>The royal residence of the Wadiyars, blending Indo-Saracenic architecture with grandeur.</p>
+          <a href="https://en.wikipedia.org/wiki/Mysore_Palace" target="_blank">Learn More →</a>
+        </div>
       </div>
-      <div class="form-group">
-        <input type="text" placeholder="Registrant Contact" required />
-        <input type="text" placeholder="Participant Contact (any one)" required />
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Gol_Gumbaz_5.jpg" alt="Gol Gumbaz">
+        <div class="info">
+          <h3>Gol Gumbaz / ಗೋಳ ಗುಂಬಜ್</h3>
+          <p>The mausoleum of Mohammed Adil Shah in Bijapur — an acoustic marvel with a whispering gallery.</p>
+          <a href="https://en.wikipedia.org/wiki/Gol_Gumbaz" target="_blank">Learn More →</a>
+        </div>
       </div>
-      <div id="participants"></div>
-      <button type="button" id="addParticipant">➕ Add Participant</button>
-      <button type="submit">📩 Register via WhatsApp</button>
-    </form>
-
-    <div class="highlight-box">
-      <p><strong>Contact for registrations:</strong> +91 94801 72376 (Pranavkumar)</p>
-    </div>
-
-    <div class="rules">
-      <h2>Rules & Regulations</h2>
-      <ul>
-        <li>🎶 Each team must consist of <strong>8 to 10 participants</strong>.</li>
-        <li>🏫 Participants must belong to the same school.</li>
-        <li>🎤 The performance should represent Karnataka’s heritage and culture.</li>
-        <li>🎵 Time limit for performance: <strong>5–7 minutes</strong>.</li>
-        <li>📅 Event Date: Same as Scientrix 2025 (Exact date to be announced soon).</li>
-        <li>⚙️ Additional rules will be updated shortly.</li>
-      </ul>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Hampi_virupaksha_temple.jpg" alt="Hampi">
+        <div class="info">
+          <h3>Hampi Ruins / ಹಂಪಿ ಅವಶೇಷಗಳು</h3>
+          <p>Once the capital of the Vijayanagara Empire, Hampi is a UNESCO World Heritage site of temples and sculptures.</p>
+          <a href="https://en.wikipedia.org/wiki/Hampi" target="_blank">Learn More →</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Durga_temple_Aihole.jpg" alt="Aihole">
+        <div class="info">
+          <h3>Aihole Temples / ಐಹೊಳೆ ದೇವಾಲಯಗಳು</h3>
+          <p>The “Cradle of Indian Architecture” where hundreds of early Chalukyan temples flourished.</p>
+          <a href="https://en.wikipedia.org/wiki/Aihole" target="_blank">Learn More →</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <footer>
-    © 2025 Naadageethe Committee | Designed By Aayush Patil Technical Team 
-  </footer>
+  <style>
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+  }
+  .card{
+    background:var(--soft);
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:transform .4s, box-shadow .4s;
+  }
+  .card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+  }
+  .card img{width:100%;height:180px;object-fit:cover;}
+  .card .info{padding:15px;}
+  .card h3{color:var(--deep);margin-bottom:5px;font-size:1.2em;}
+  .card p{font-size:.95em;}
+  .card a{
+    display:inline-block;
+    margin-top:8px;
+    color:var(--gold);
+    text-decoration:none;
+    font-weight:600;
+  }
+  .card a:hover{text-decoration:underline;}
+  </style>
+
+  <!-- SEPARATOR -->
+  <div style="text-align:center;margin:50px 0;">
+    <span style="font-size:2em;color:var(--gold);">✤ ✤ ✤</span>
+  </div>
+
+  <!-- CULTURAL TIMELINE -->
+  <section class="timeline fade" id="timeline">
+    <h2>📜 Karnataka Through the Ages / ಕರ್ನಾಟಕದ ಇತಿಹಾಸ</h2>
+    <div class="timeline-item">
+      <div class="year">2 nd Century BCE</div>
+      <p>Kadamba and Ganga dynasties laid the cultural foundation of Karnataka.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="year">10 th Century</div>
+      <p>Chalukyan architecture flourished in Aihole, Badami and Pattadakal.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="year">14 th Century</div>
+      <p>The Vijayanagara Empire made Hampi a hub of art and music.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="year">1956</div>
+      <p>Unification of Kannada-speaking regions formed the state of Karnataka.</p>
+    </div>
+  </section>
+
+  <style>
+  .timeline{
+    border-left:4px solid var(--gold);
+    margin-left:20px;
+    padding-left:30px;
+  }
+  .timeline-item{
+    position:relative;
+    margin-bottom:30px;
+  }
+  .timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-13px;
+    top:5px;
+    width:16px;height:16px;
+    background:var(--gold);
+    border-radius:50%;
+  }
+  .timeline-item .year{
+    font-weight:600;
+    color:var(--deep);
+  }
+  </style>
+
+  <!-- NAADA GEETHE SECTION -->
+  <section class="lyrics fade" id="lyrics">
+    <h2>🎶 Naada Geethe — Jaya Bharata Jananiya Tanujaate</h2>
+    <p><em>Written by Kuvempu — this state anthem awakens pride and love for our motherland.</em></p>
+    <div class="lines">
+      <span>ಜಯ ಭಾರತ ಜನನಿಯ ತನುಜಾತೆ...</span>
+      <span>ಜಯ ಹೇ ಕನ್ನಡನಾಡಿನ ತಾಯೇ...</span>
+      <span>ನಿನ್ನ ಮಗಳಾದ ನಾವೆಲ್ಲರು...</span>
+      <span>ನಿನ್ನ ಸೊಬಗಿನ ಬಣ್ಣಗಳಲ್ಲಿ ಕಂಗೊಳಿಸೋಣ...</span>
+      <span>ಭಾರತದ ಹೃದಯದಲ್ಲಿ ಹೊಳೆಯೋಣ!</span>
+    </div>
+  </section>
+
+  <style>
+  .lyrics{text-align:center;}
+  .lines{margin-top:25px;}
+  .lines span{
+    display:block;
+    opacity:0;
+    color:var(--deep);
+    font-size:1.3em;
+    transition:opacity 1.5s ease;
+  }
+  </style>
 
   <script>
-    const participantsDiv = document.getElementById("participants");
-    const addBtn = document.getElementById("addParticipant");
-    let count = 0;
-    const minP = 8, maxP = 10;
-
-    function createParticipantFields(num) {
-      const div = document.createElement("div");
-      div.className = "form-group";
-      div.innerHTML = `
-        <input type="text" placeholder="Participant ${num} Name" required>
-        <input type="email" placeholder="Participant ${num} Email" required>
-      `;
-      participantsDiv.appendChild(div);
+  const lines=document.querySelectorAll('.lines span');
+  let idx=0;
+  function showLine(){
+    if(idx<lines.length){
+      lines[idx].style.opacity=1;
+      idx++;
+      setTimeout(showLine,2000);
     }
-
-    function initParticipants() {
-      for (let i = 1; i <= minP; i++) createParticipantFields(i);
-      count = minP;
-    }
-
-    addBtn.addEventListener("click", () => {
-      if (count < maxP) {
-        count++;
-        createParticipantFields(count);
-        if (count === maxP) addBtn.disabled = true;
-      }
-    });
-
-    document.getElementById("regForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const inputs = [...document.querySelectorAll("input")].map(i => i.value.trim()).filter(v => v);
-      const msg = `🎵 *Naadageethe Competition 2025 Registration* 🎵%0A%0A` +
-        `🏫 *School:* ${inputs[0]}%0A👤 *Registrant:* ${inputs[1]}%0A📞 *Registrant Contact:* ${inputs[2]}%0A📱 *Participant Contact:* ${inputs[3]}%0A%0A` +
-        `👥 *Participants:*%0A${inputs.slice(4).join("%0A")}`;
-      window.open(`https://wa.me/919480172376?text=${msg}`, "_blank");
-    });
-
-    initParticipants();
+  }
+  window.addEventListener('load',()=>setTimeout(showLine,2500));
   </script>
-</body>
-</html>
+  <!-- 🌿 PART 3 — MONUMENTS SHOWCASE + FLAG PARTICLES + QUOTES  -->
+  <section id="monuments" class="fade-section">
+    <h2 class="section-title">🏰 Pride of Karnataka</h2>
+    <div class="monuments-grid">
+      <div class="mon-card" onclick="window.open('https://en.wikipedia.org/wiki/Mysore_Palace','_blank')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Mysore_Palace_Mysore.jpg" alt="Mysore Palace">
+        <h3>Mysore Palace</h3>
+        <p>The royal seat of the Wadiyar dynasty, a blend of Indo-Saracenic architecture and timeless heritage.</p>
+      </div>
+
+      <div class="mon-card" onclick="window.open('https://en.wikipedia.org/wiki/Gol_Gumbaz','_blank')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Gol_Gumbaz_Bijapur.jpg" alt="Gol Gumbaz">
+        <h3>Gol Gumbaz</h3>
+        <p>Famous for its whispering gallery, this monument stands as a marvel of acoustic engineering.</p>
+      </div>
+
+      <div class="mon-card" onclick="window.open('https://en.wikipedia.org/wiki/Hampi','_blank')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Hampi_virupaksha_temple.jpg" alt="Hampi">
+        <h3>Hampi</h3>
+        <p>UNESCO World Heritage site — echoes of the Vijayanagara Empire’s glorious past.</p>
+      </div>
+
+      <div class="mon-card" onclick="window.open('https://en.wikipedia.org/wiki/Aihole','_blank')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Durga_temple_Aihole.jpg" alt="Aihole">
+        <h3>Aihole</h3>
+        <p>Cradle of Indian architecture — where ancient Chalukyas shaped the stone wonders of Karnataka.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Flag Particles -->
+  <div class="flag-container"></div>
+
+  <!-- Scroll of Pride -->
+  <section id="poets" class="fade-section">
+    <h2 class="section-title">📜 Scroll of Pride — Poets &amp; Luminaries</h2>
+    <div class="scroll-container">
+      <marquee behavior="scroll" direction="up" scrollamount="3" height="220">
+        <p><strong>Kuvempu</strong> — Rashtrakavi, author of ‘Jaya Bharata Jananiya Tanujate’</p>
+        <p><strong>D.R. Bendre</strong> — Romantic poet of Navodaya movement</p>
+        <p><strong>Masti Venkatesha Iyengar</strong> — Jnanpith awardee &amp; storyteller</p>
+        <p><strong>Chandrashekhara Kambara</strong> — Poet, playwright &amp; cultural icon</p>
+        <p><strong>Gopalakrishna Adiga</strong> — Modernist poet who gave new rhythm to Kannada verse</p>
+        <p><strong>Da Ra Bendre</strong> — lyrical genius who brought melody to words</p>
+        <p><strong>K.S. Narasimhaswamy</strong> — Poet of simplicity &amp; love</p>
+      </marquee>
+    </div>
+  </section>
+
+  <!-- Spirit of Karnataka -->
+  <section id="quotes" class="fade-section">
+    <h2 class="section-title">💫 Spirit of Karnataka</h2>
+    <div class="quote-box">
+      <p id="kquote">“Elladaru iru, enthadaru iru — endendigu nee Kannadavagiru.”</p>
+      <p class="author">— Kuvempu</p>
+    </div>
+  </section>
+
+  <!-- Styles for Part 3 -->
+  <style>
+  .fade-section {
+    padding: 80px 20px;
+    text-align: center;
+    color: #213b2c;
+    background: #fafaf7;
+    animation: fadeIn 2s ease;
+  }
+  .section-title {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: #2d5d42;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+  }
+  .monuments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 30px;
+    margin-top: 20px;
+  }
+  .mon-card {
+    background: #fffdf8;
+    border: 2px solid #d1c589;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .mon-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+  }
+  .mon-card img {
+    width: 100%;
+    border-radius: 12px;
+    height: 180px;
+    object-fit: cover;
+  }
+  .mon-card h3 {
+    color: #34634d;
+    margin-top: 12px;
+  }
+  .scroll-container {
+    background: linear-gradient(to right,#f7f3e8,#fafaf7);
+    border: 2px solid #d3c77c;
+    border-radius: 15px;
+    width: 80%;
+    margin: 0 auto;
+    padding: 10px;
+    font-size: 1.1rem;
+  }
+  .quote-box {
+    margin: 40px auto;
+    background: #f5f9f5;
+    border: 2px solid #c3d6b3;
+    width: 70%;
+    padding: 25px;
+    border-radius: 20px;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    color: #305b3c;
+  }
+  .quote-box .author {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #4a6e54;
+  }
+  .flag-container::before {
+    content: "";
+    position: fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255,153,51,0.08) 0 33%,
+      rgba(255,255,255,0.08) 33% 66%,
+      rgba(19,136,8,0.08) 66% 100%
+    );
+    animation: wave 8s linear infinite;
+    z-index:-1;
+  }
+  @keyframes wave {
+    0%{background-position:0 0;}
+    100%{background-position:0 200px;}
+  }
+  @keyframes fadeIn {from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+  </style>
+  <!-- 🌄 PART 4 — FACTS SLIDER + BACKGROUND MUSIC + FOOTER -->
+  <section id="facts" class="fade-section">
+    <h2 class="section-title">🌟 Fascinating Facts About Karnataka</h2>
+    <div class="facts-box">
+      <p id="factText">Karnataka is home to the highest number of Jnanpith Award winners in India.</p>
+    </div>
+  </section>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop autoplay muted>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c64e828a56.mp3?filename=indian-instrumental-ambient-110110.mp3" type="audio/mpeg">
+  </audio>
+  <button id="musicBtn" onclick="toggleMusic()">🔈 Play Music</button>
+
+  <!-- Footer -->
+  <footer>
+    <p>✨ Designed &amp; Coded by <strong>Section B</strong> | Karnataka Rajyotsava 2025 ✨</p>
+    <p>“Let knowledge and culture shine together.”</p>
+  </footer>
+
+  <!-- JS for Facts Slider + Music -->
+  <script>
+  const facts = [
+    "Karnataka has five UNESCO World Heritage Sites including Hampi and Pattadakal.",
+    "Bangalore is known as the Silicon Valley of India.",
+    "Karnataka has the second highest number of waterfalls in India.",
+    "The state’s flag colors — red and yellow — represent bravery and prosperity.",
+    "Kuvempu University is named after the great poet Kuppali Venkatappa Puttappa.",
+    "Jog Falls in Karnataka is one of the highest plunge waterfalls in Asia.",
+    "Karnataka produces more than 60% of India’s coffee."
+  ];
+  let factIndex = 0;
+  setInterval(()=>{
+    factIndex = (factIndex + 1) % facts.length;
+    document.getElementById("factText").innerText = facts[factIndex];
+  },5000);
+
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+  function toggleMusic(){
+    if(music.muted){
+      music.muted = false;
+      music.play();
+      btn.innerText = "🔇 Mute Music";
+    } else {
+      music.muted = true;
+      btn.innerText = "🔈 Play Music";
+    }
+  }
+  </script>
+
+  <!-- Styles for Part 4 -->
+  <style>
+  #facts{
+    background:#f9faf8;
+    color:#2c4d38;
+  }
+  .facts-box{
+    margin:30px auto;
+    width:70%;
+    background:#ffffff;
+    border:2px solid #d8d2a5;
+    border-radius:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    padding:25px;
+    font-size:1.3rem;
+    font-style:italic;
+    transition:all 0.5s;
+  }
+  #musicBtn{
+    margin:30px auto;
+    display:block;
+    background:#e8f0e3;
+    border:2px solid #9fbf93;
+    padding:10px 20px;
+    border-radius:25px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  #musicBtn:hover{
+    background:#cde0c6;
+  }
+  footer{
+    margin-top:80px;
+    background:#204f35;
+    color:#fffbe8;
+    text-align:center;
+    padding:40px 10px;
+    font-family:'Segoe UI',sans-serif;
+    font-size:1rem;
+    border-top:4px solid #d8b64f;
+    box-shadow:0 -3px 10px rgba(0,0,0,0.1);
+  }
+  footer strong{
+    color:#ffeb8a;
+  }
+  </style>
+  <!-- 🌼 PART 5 — GRAND FINALE (FLAG RIBBON + DIYA + OUTRO) -->
+  <section id="finale" class="fade-section finale-section">
+    <h2 class="section-title">🎆 Glory to Karnataka</h2>
+    <div class="flag-ribbon">
+      <div class="stripe saffron"></div>
+      <div class="stripe white"></div>
+      <div class="stripe green"></div>
+      <div class="chakra"></div>
+    </div>
+
+    <div class="diya-area">
+      <div class="diya">
+        <div class="flame"></div>
+      </div>
+      <p class="diya-text">May the light of Kannada culture shine forever ✨</p>
+    </div>
+
+    <div class="outro">
+      <p class="outro-text">
+        “From the hills of Coorg to the sands of Hampi,<br>
+        From the tunes of Naada Geethe to the hearts of every Kannadiga —<br>
+        Let harmony, courage, and pride illuminate our path.”<br><br>
+        — Section B, 2025
+      </p>
+    </div>
+  </section>
+
+  <!-- STYLES FOR PART 5 -->
+  <style>
+  .finale-section{
+    background:linear-gradient(to bottom,#f9faf8 0%,#fffaf0 100%);
+    color:#2b4634;
+    padding:100px 20px 120px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* Flag ribbon */
+  .flag-ribbon{
+    position:relative;
+    width:90%;
+    height:60px;
+    margin:0 auto 80px;
+    border-radius:40px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  }
+  .stripe{
+    width:100%;
+    height:33.3%;
+    animation:waveMotion 5s linear infinite;
+  }
+  .saffron{background:#ff9933;}
+  .white{background:#ffffff;}
+  .green{background:#138808;}
+  .chakra{
+    position:absolute;
+    top:5px;left:50%;
+    transform:translateX(-50%);
+    width:50px;height:50px;
+    border:3px solid #000080;
+    border-radius:50%;
+    background:repeating-conic-gradient(#000080 0deg 10deg, transparent 10deg 20deg);
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    z-index:2;
+  }
+  @keyframes waveMotion{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-40px);}
+  }
+
+  /* Diya */
+  .diya-area{
+    text-align:center;
+    margin-top:40px;
+  }
+  .diya{
+    position:relative;
+    width:80px;
+    height:40px;
+    background:#a0522d;
+    border-radius:0 0 40px 40px;
+    margin:0 auto;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  }
+  .flame{
+    position:absolute;
+    top:-45px;
+    left:50%;
+    transform:translateX(-50%);
+    width:20px;
+    height:35px;
+    background:radial-gradient(ellipse at center,#ffcc33 0%,#ff6600 70%,rgba(255,255,255,0) 100%);
+    border-radius:50% 50% 50% 50%;
+    animation:flicker 1s infinite;
+    filter:blur(0.3px);
+  }
+  @keyframes flicker{
+    0%{transform:translateX(-50%) scale(1);}
+    50%{transform:translateX(-50%) scale(1.1);}
+    100%{transform:translateX(-50%) scale(1);}
+  }
+  .diya-text{
+    margin-top:20px;
+    font-size:1.3rem;
+    color:#3b5c3e;
+    font-style:italic;
+  }
+
+  /* Outro */
+  .outro{
+    margin-top:70px;
+    background:#eef4ea;
+    border:2px solid #bcd2b1;
+    border-radius:18px;
+    padding:30px 20px;
+    width:80%;
+    margin-left:auto;
+    margin-right:auto;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+  }
+  .outro-text{
+    font-size:1.2rem;
+    color:#324c38;
+    line-height:1.7;
+  }
+  </style>
+  <!-- 🌸 PART 6 – PEACEFUL SPIRIT OF KARNATAKA SECTION -->
+  <section id="peace" class="peaceful-section">
+    <div class="peaceful-overlay"></div>
+    <div class="peaceful-content">
+      <h2>🌺 Spirit of Karnataka 🌺</h2>
+      <p class="poem-line">“Elladaru iru, entaadaru iru, endendigu nee Kannadavagiru…”</p>
+      <p class="poem-line">In every heart beats a story — of culture, love, and innovation.</p>
+      <p class="poem-line">From the ghats to the coasts, from classrooms to cosmos — we shine.</p>
+    </div>
+    <div class="floating-lamps">
+      <div class="lamp"></div>
+      <div class="lamp"></div>
+      <div class="lamp"></div>
+      <div class="lamp"></div>
+    </div>
+  </section>
+
+  <style>
+  .peaceful-section {
+    position: relative;
+    background: linear-gradient(145deg, #f9f7f2 0%, #e8f6f3 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    color: #222;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .peaceful-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 80%, #ffecd1 0%, transparent 60%),
+                radial-gradient(circle at 80% 20%, #e3ffe7 0%, transparent 60%);
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  .peaceful-content {
+    position: relative;
+    z-index: 2;
+    padding: 3rem;
+    animation: fadeIn 2s ease;
+  }
+
+  .peaceful-content h2 {
+    font-size: 2.8rem;
+    background: linear-gradient(90deg, #e52e71, #ff7c7c, #ffc371);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2rem;
+  }
+
+  .poem-line {
+    font-size: 1.4rem;
+    margin: 0.6rem 0;
+    opacity: 0;
+    animation: fadeInLine 2s forwards;
+  }
+
+  .poem-line:nth-child(2) {
+    animation-delay: 1.2s;
+  }
+  .poem-line:nth-child(3) {
+    animation-delay: 2.4s;
+  }
+
+  @keyframes fadeInLine {
+    0% { opacity: 0; transform: translateY(15px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .floating-lamps {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .lamp {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle at center, #ffb347, #ff7e5f);
+    border-radius: 50%;
+    opacity: 0.8;
+    box-shadow: 0 0 15px 5px rgba(255, 183, 77, 0.6);
+    animation: floatLamp 8s linear infinite;
+  }
+
+  .lamp:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+  }
+  .lamp:nth-child(2) {
+    left: 35%;
+    animation-delay: 2s;
+  }
+  .lamp:nth-child(3) {
+    left: 60%;
+    animation-delay: 4s;
+  }
+  .lamp:nth-child(4) {
+    left: 85%;
+    animation-delay: 6s;
+  }
+
+  @keyframes floatLamp {
+    0% {
+      bottom: -10%;
+      transform: translateX(0) scale(0.8);
+      opacity: 0.6;
+    }
+    50% {
+      opacity: 1;
+      transform: translateX(15px) scale(1);
+    }
+    100% {
+      bottom: 110%;
+      transform: translateX(-10px) scale(0.9);
+      opacity: 0;
+    }
+  }
+  </style>
+
+  <script>
+  // Soft chime sound and poetic entry animation
+  window.addEventListener("load", () => {
+    const chime = new Audio("https://cdn.pixabay.com/audio/2022/03/15/audio_657ea28a57.mp3");
+    chime.volume = 0.2;
+    setTimeout(() => chime.play(), 1500);
+  });
+  </script>
+  <!-- 🗺️ PART 7 – INTERACTIVE GLOWING MAP OF KARNATAKA -->
+  <section id="map" class="karnataka-map-section">
+    <h2>🕉️ Land of Poets, Monuments, and Melody 🕉️</h2>
+    <p class="map-subtitle">Click a glowing district to explore its heritage on Wikipedia.</p>
+    <div class="map-container">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Karnataka_district_map.svg" alt="Karnataka Map" class="map-image" />
+      <div class="glow-dot" style="top: 35%; left: 45%;" data-name="Bengaluru" data-link="https://en.wikipedia.org/wiki/Bangalore" data-info="Vidhana Soudha – Modern pride of Karnataka"></div>
+      <div class="glow-dot" style="top: 25%; left: 38%;" data-name="Mysuru" data-link="https://en.wikipedia.org/wiki/Mysore" data-info="Mysore Palace – Royal legacy of Wodeyars"></div>
+      <div class="glow-dot" style="top: 20%; left: 28%;" data-name="Belagavi" data-link="https://en.wikipedia.org/wiki/Belgaum" data-info="Kittur Rani Chennamma Fort – Symbol of bravery"></div>
+      <div class="glow-dot" style="top: 40%; left: 52%;" data-name="Chikkamagaluru" data-link="https://en.wikipedia.org/wiki/Chikmagalur" data-info="Mullayanagiri – Coffee and mountains"></div>
+      <div class="glow-dot" style="top: 45%; left: 62%;" data-name="Hampi" data-link="https://en.wikipedia.org/wiki/Hampi" data-info="Vijayanagara ruins – Echoes of empire"></div>
+      <div class="glow-dot" style="top: 30%; left: 58%;" data-name="Udupi" data-link="https://en.wikipedia.org/wiki/Udupi" data-info="Sri Krishna Matha – Temple of devotion"></div>
+    </div>
+
+    <div id="tooltip" class="tooltip"></div>
+
+    <audio id="background-music" autoplay loop>
+      <source src="https://cdn.pixabay.com/audio/2022/03/17/audio_0d8cb7b9b7.mp3" type="audio/mpeg" />
+    </audio>
+  </section>
+
+  <style>
+  .karnataka-map-section {
+    position: relative;
+    background: linear-gradient(145deg, #eef6f9, #fdf6f2);
+    color: #333;
+    text-align: center;
+    padding: 5rem 1rem;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .karnataka-map-section h2 {
+    font-size: 2.6rem;
+    color: #004d40;
+    text-shadow: 1px 1px 8px rgba(0,0,0,0.2);
+    margin-bottom: 0.5rem;
+  }
+
+  .map-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #444;
+  }
+
+  .map-container {
+    position: relative;
+    display: inline-block;
+    max-width: 600px;
+    width: 90%;
+  }
+
+  .map-image {
+    width: 100%;
+    opacity: 0.9;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.2);
+  }
+
+  .glow-dot {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(circle, #ffd700, #ff9800);
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffc107, 0 0 20px #ff9800;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    animation: pulseGlow 2s infinite alternate;
+  }
+
+  .glow-dot:hover {
+    transform: scale(1.5);
+  }
+
+  @keyframes pulseGlow {
+    from { opacity: 0.8; box-shadow: 0 0 10px #ffb300, 0 0 25px #ff6f00; }
+    to { opacity: 1; box-shadow: 0 0 20px #ffd740, 0 0 40px #ffab00; }
+  }
+
+  .tooltip {
+    position: fixed;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #ffc107;
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(255, 171, 0, 0.3);
+    font-size: 0.9rem;
+    color: #333;
+    pointer-events: none;
+    display: none;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+  }
+  </style>
+
+  <script>
+  // Tooltip functionality for glowing map
+  const dots = document.querySelectorAll(".glow-dot");
+  const tooltip = document.getElementById("tooltip");
+
+  dots.forEach(dot => {
+    dot.addEventListener("mouseover", e => {
+      tooltip.style.display = "block";
+      tooltip.innerHTML = `<strong>${dot.dataset.name}</strong><br>${dot.dataset.info}`;
+    });
+    dot.addEventListener("mousemove", e => {
+      tooltip.style.top = (e.pageY - 40) + "px";
+      tooltip.style.left = (e.pageX + 15) + "px";
+    });
+    dot.addEventListener("mouseout", () => {
+      tooltip.style.display = "none";
+    });
+    dot.addEventListener("click", () => {
+      window.open(dot.dataset.link, "_blank");
+    });
+  });
+
+  // Adjust music volume for calm ambience
+  const bgMusic = document.getElementById("background-music");
+  bgMusic.volume = 0.15;
+  </script>
